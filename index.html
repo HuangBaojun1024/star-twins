@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=contain"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#152458"><title>星轨双子 · 月亮追逐战</title>
+<link rel="icon" href="icon.png"><link rel="manifest" href="star.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="star.css"></head>
+<body>
+<canvas id="game"></canvas>
+<section id="home">
+<div class="tag">✦　星 轨 双 子　✦</div>
+<h1>谁把月亮<br><em>开走了？</em></h1>
+<div class="menus"><div class="switch"><button id="fast">试玩 5 分钟</button><button id="full" class="on">故事 30 分钟</button></div>
+<button class="gold" id="camera">▶　双人体感</button>
+<div class="row"><button id="touch">触屏双人</button><button id="arcade">游戏厅</button></div></div>
+<small id="net">蓝星在左　·　粉星在右</small>
+</section>
+<section id="play" hidden>
+<header><button id="pause" aria-label="暂停">Ⅱ</button><b id="name"></b><span id="clock"></span><button id="skip" aria-label="下一幕">▶▶</button></header>
+<div id="progress"></div>
+<div id="cam" hidden><video id="video" muted playsinline autoplay></video><div id="rule"></div><small id="tracking"></small></div>
+<div id="word"></div>
+<div id="caption"></div>
+<div id="pads"><div id="p0"></div><div id="p1"></div></div>
+</section>
+<section id="overlay" hidden><article><small>✦　星轨双子　✦</small><h2 id="title"></h2><div id="detail"></div><div id="options"></div></article></section>
+<section id="portrait">请把设备横过来玩</section>
+<script type="module" src="star.js"></script></body></html>
