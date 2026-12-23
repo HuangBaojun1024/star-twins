@@ -15,7 +15,7 @@ function tone(f,d=.15,k=.05){
  o.connect(g);g.connect(ac.destination);o.start();o.stop(a+d)
 }
 function hush(){seq++;source?.stop();source=null;busy=0}
-function load(k){return voices[k]??=fetch('voice/'+k+'.wav').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(()=>{delete voices[k];return null})}
+function load(k){return voices[k]??=fetch('audio/'+k+'.m4a').then(r=>{if(!r.ok)throw Error();return r.clone().arrayBuffer()}).then(b=>ac.decodeAudioData(b)).catch(()=>fetch('voice/'+k+'.wav').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b))).catch(()=>{delete voices[k];return null})}
 function caption(str,time=3){$('caption').textContent=str;captionUntil=s.t+time}
 async function say(k,show=true){
  hush()
@@ -263,7 +263,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 if(navigator.serviceWorker){
  const ready=async()=>{
   const found=await caches.match(new URL('index.html',location.href).href)
-  if(found)$('net').textContent='蓝星在左　·　粉星在右　·　离线就绪'
+  if(found)$('net').textContent='蓝星在左　·　粉星在右　·　触屏离线就绪'
  }
  navigator.serviceWorker.addEventListener('controllerchange',()=>ready().catch(()=>{}))
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(ready).catch(()=>{})
