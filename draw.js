@@ -17,7 +17,10 @@ function label(str,x,y,size=24,k='white'){
 function star(x,y,r,k='#ffe469',n=5){
  let a=[];for(let i=0;i<n*2;i++){let b=i*Math.PI/n,q=i%2?r*.51:r;a.push(x+q*Math.sin(b),y-q*Math.cos(b))}path(a,k)
 }
-function local(x,y,z,fn,rot=0){c.save();c.translate(x,y);c.rotate(rot);c.scale(z,z);fn();c.restore()}
+let nest=0
+function local(x,y,z,fn,rot=0){c.save();c.translate(x,y)
+ if(!nest)c.scale(Math.min(1,1.5*innerHeight/innerWidth),1)
+ nest++;c.rotate(rot);c.scale(z,z);fn();nest--;c.restore()}
 function eyes(x,y,w,col='#492338'){
  for(let i of [-1,1]){dot(x+i*w,y,w*.23,col,w*.34);dot(x+i*w-2,y-w*.13,w*.08,'white')}
  c.beginPath();c.arc(x,y+w*.07,w*.4,.08,3.06);rim(col,w*.13)

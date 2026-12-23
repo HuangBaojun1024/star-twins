@@ -20,11 +20,11 @@ video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);border-radius
 #caption.pony:not(:empty)::before{background-position:86% 37%}
 @media(orientation:landscape) and (max-height:480px){
 body{font-size:clamp(12px,3.35vmin,16px);-webkit-text-size-adjust:100%}
-#home{background-size:100% 100%,100% 100%;padding-bottom:1.3vmin}
+#home{background-size:cover;background-position:center 21%;padding-bottom:1.3vmin}
 .tag{display:none}h1{font-size:8.9vmin;margin:0 0 2.5vmin}
-.menus{width:min(48vmin,32vw);gap:1.2vmin}
-.switch button,.row button{font-size:clamp(10px,2.85vmin,13px);padding:1.45vmin 0}
-#net{font-size:2.4vmin;margin-top:1.6vmin}.gold{font-size:3.9vmin}
+.menus{width:min(56vmin,32vw);gap:1.2vmin}
+.switch button,.row button{font-size:clamp(10px,2.85vmin,13px);padding:1.45vmin 0;min-height:10vmin}
+#net{font-size:2.4vmin;margin-top:1.6vmin}.gold{font-size:3.9vmin;min-height:11vmin}
 #pads button{min-width:18vmin;height:12vmin;font-size:4vmin}
 #pads button:only-child{min-width:34vmin}
 header button{min-width:10vmin;min-height:9vmin;font-size:3.1vmin}
